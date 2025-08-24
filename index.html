@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Link Is Expire – Neon Typing</title>
+  <style>
+    :root {
+      --bg1: #0f1020;
+      --bg2: #06070d;
+      --accent: #12f7ff;
+      --accent2: #ff3df6;
+      --text: #e6f7ff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+
+    /* Stylish animated background: neon grid + rotating aurora ring */
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica, Arial, "Segoe UI Emoji";
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background: radial-gradient(1200px 700px at 50% 20%, #151737 0%, var(--bg1) 45%, var(--bg2) 100%);
+    }
+
+    /* Rotating conic aurora */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 140vmax; height: 140vmax;
+      left: 50%; top: -10vmax; transform: translateX(-50%);
+      background: conic-gradient(from 0deg, rgba(18,247,255,0.18), rgba(255,61,246,0.14), rgba(18,247,255,0.18));
+      filter: blur(80px) saturate(140%);
+      animation: spin 36s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle neon grid */
+    body::after {
+      content: "";
+      position: fixed; inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px) 0 0/ 100% 24px,
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0/ 24px 100%;
+      mask: radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,1) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+
+    .banner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 90px;
+      display: grid;
+      place-items: center;
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      background: linear-gradient(135deg, rgba(18,247,255,0.06), rgba(255,61,246,0.06));
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      backdrop-filter: blur(2px);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative; z-index: 1;
+    }
+
+    .card {
+      width: min(720px, 95vw);
+      padding: 44px 28px 36px;
+      text-align: center;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 60px rgba(18,247,255,0.08);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(closest-side, rgba(18,247,255,0.18), rgba(255,61,246,0.08), transparent 70%);
+      transform: translate3d(0,0,0);
+      animation: floatGlow 12s ease-in-out infinite alternate;
+      filter: blur(30px);
+      pointer-events: none;
+    }
+
+    @keyframes floatGlow {
+      from { transform: translate(-10%, -8%) rotate(0deg); }
+      to   { transform: translate(10%, 8%) rotate(12deg); }
+    }
+
+    .typing {
+      font: 700 clamp(26px, 6vw, 48px)/1.15 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      letter-spacing: 0.5px;
+      margin: 0 auto 24px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid rgba(255,255,255,0.85);
+      animation: typing 3s steps(18) forwards, blink 0.75s step-end infinite;
+      color: #bffaff;
+      text-shadow:
+        0 0 6px rgba(18,247,255,0.9),
+        0 0 16px rgba(18,247,255,0.6),
+        0 0 28px rgba(255,61,246,0.45),
+        0 0 48px rgba(255,61,246,0.35);
+      filter: drop-shadow(0 0 10px rgba(18,247,255,0.3));
+    }
+
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink  { 50% { border-color: transparent; } }
+
+    .sub {
+      margin: 6px 0 28px;
+      opacity: 0.9;
+      font-size: clamp(14px, 2.8vw, 16px);
+    }
+
+    /* Button group */
+    .actions { display: grid; gap: 12px; justify-content: center; margin-top: 4px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      color: #001417;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .2s ease, filter .2s ease;
+      box-shadow: 0 10px 30px rgba(18,247,255,0.25), 0 10px 40px rgba(255,61,246,0.2);
+    }
+    .btn:focus { outline: 2px solid rgba(18,247,255,0.6); outline-offset: 3px; }
+    .btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.02); }
+    .btn:active { transform: translateY(0); opacity: 0.95; }
+
+    /* Secondary neon-outline button */
+    .btn-secondary {
+      color: #c7faff;
+      background: rgba(0,0,0,0.15);
+      border: 2px solid rgba(18,247,255,0.6);
+      box-shadow: inset 0 0 12px rgba(18,247,255,0.25), 0 0 24px rgba(18,247,255,0.15), 0 10px 30px rgba(0,0,0,0.3);
+      text-shadow: 0 0 8px rgba(18,247,255,0.4);
+    }
+    .btn-secondary:hover { box-shadow: inset 0 0 14px rgba(18,247,255,0.35), 0 0 30px rgba(18,247,255,0.22), 0 10px 30px rgba(0,0,0,0.35); }
+
+    .wa-dot {
+      width: 10px; height: 10px; border-radius: 999px; background: #25D366; box-shadow: 0 0 10px #25D366; display: inline-block;
+    }
+
+    .note { margin-top: 16px; font-size: 13px; opacity: 0.7; }
+
+    /* Ad container styles */
+    .ad-container {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .ad-label {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 480px) {
+      .banner { height: 70px; font-size: 12px; }
+      .actions { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner" aria-label="Top Banner Ad">
+    <div class="ad-container">
+      <div>
+        <div class="ad-label">Advertisement</div>
+        <script type="text/javascript">
+          atOptions = {
+            'key' : 'ed62e2790cc1b3672e2679df0f6ceb71',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/ed62e2790cc1b3672e2679df0f6ceb71/invoke.js"></script>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" role="region" aria-label="Status">
+      <h1 class="typing" aria-live="polite" aria-label="The Link Is Expire">The Link Is Expire</h1>
+      <p class="sub">এই লিংকটির মেয়াদ শেষ । সহায়তার জন্য নিচের হেল্প বাটনে ক্লিক করুন।</p>
+
+      <div class="actions">
+        <!-- WhatsApp Help Button -->
+        <a class="btn" href="https://wa.me/8801737949691" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Help">
+          <span class="wa-dot" aria-hidden="true"></span>
+          Help on WhatsApp ADMIN
+        </a>
+
+        <!-- Lock Your Link redirect Button -->
+        <a class="btn btn-secondary" href="index.html" aria-label="Lock Your Link">
+          🔒 Lock Your Link
+        </a>
+      </div>
+
+      <div class="note">If The Link Has Emergency Contact The Admin</div>
+    </section>
+  </main>
+
+  <footer class="banner" aria-label="Bottom Banner Ad">
+    <div class="ad-container">
+      <div>
+        <div class="ad-label">Advertisement</div>
+        <script type="text/javascript">
+          atOptions = {
+            'key' : 'ed62e2790cc1b3672e2679df0f6ceb71',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/ed62e2790cc1b3672e2679df0f6ceb71/invoke.js"></script>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
